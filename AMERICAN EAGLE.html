@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Eagle</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f5f5f5;
+            color: #000;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        header a {
+            color: #000;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        header a:hover {
+            color: gray;
+        }
+
+        /* HERO */
+        .hero {
+            height: 90vh;
+            background-image: url('7c98dff5-fd7d-407e-a4e4-0eb7fbd0ed51.jfif');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 70px;
+        }
+        .hero h1 {
+            background: rgba(255,255,255,0.85);
+            padding: 20px 40px;
+            border-radius: 8px;
+            font-size: 50px;
+            font-weight: 600;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 90px 20px;
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            margin-top: 40px;
+            border-radius: 10px;
+        }
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .about img {
+            width: 300px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* ACCOUNT SECTION */
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            gap: 10px;
+        }
+        .tab-btn {
+            padding: 10px 25px;
+            border: 1px solid black;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .tab-btn.active {
+            background: black;
+            color: white;
+        }
+
+        .form-box {
+            max-width: 450px;
+            margin: auto;
+            border: 1px solid #000;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px;
+            border: 1px solid #000;
+            border-radius: 6px;
+        }
+        button {
+            background: black;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+        button:hover {
+            background: #444;
+        }
+
+        /* PRODUCTS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #000;
+            transition: .3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#about">About</a>
+    <a href="#account">Login / Sign Up</a>
+    <a href="#products">Products</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>AMERICAN EAGLE</h1>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2>About American Eagle</h2>
+    <img src="1c50352c-6146-40e7-8fcb-052662ebe7e2.jfif">
+    <p>
+        American Eagle Outfitters (AE) is a popular American clothing and lifestyle brand known for its casual, comfortable, and trend-driven fashion. Founded in 1977 in Pittsburgh, Pennsylvania, the brand has grown into one of the most recognizable clothing retailers in the world.
+
+American Eagle focuses on creating high-quality apparel such as jeans, shirts, hoodies, outerwear, and accessories aimed mainly at teens and young adults. The brand is especially famous for its denim line, offering a wide range of fits, washes, and styles.
+
+One of AE’s strengths is its commitment to authenticity, inclusivity, and body positivity. They promote real people, real stories, and real confidence by featuring diverse individuals in their campaigns—without heavy retouching or unrealistic standards.
+
+Today, American Eagle has hundreds of stores globally and a strong online presence, making it a go-to brand for modern, comfortable, and stylish everyday wear.
+.
+    </p>
+</section>
+
+<!-- LOGIN / SIGN UP SECTION -->
+<section id="account">
+    <h2>Login or Create an Account</h2>
+
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="showForm(event, 'login')">Login</button>
+        <button class="tab-btn" onclick="showForm(event, 'signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="form-box" id="login">
+        <label>Email:</label>
+        <input id="loginEmail" type="email" placeholder="Enter Email">
+
+        <label>Password:</label>
+        <input id="loginPass" type="password" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- SIGN UP FORM -->
+    <div class="form-box" id="signup" style="display:none;">
+        <label>Full Name:</label>
+        <input id="signupName" type="text" placeholder="Your Full Name">
+
+        <label>Email:</label>
+        <input id="signupEmail" type="email" placeholder="Your Email">
+
+        <label>Password:</label>
+        <input id="signupPass" type="password" placeholder="Create Password">
+
+        <button onclick="createAccount()">Create Account</button>
+    </div>
+</section>
+
+<!-- UPDATED SCRIPT -->
+<script>
+function showForm(event, form) {
+    document.getElementById("login").style.display = form === "login" ? "block" : "none";
+    document.getElementById("signup").style.display = form === "signup" ? "block" : "none";
+
+    const buttons = document.querySelectorAll(".tab-btn");
+    buttons.forEach(b => b.classList.remove("active"));
+    event.target.classList.add("active");
+}
+
+// CREATE ACCOUNT
+function createAccount() {
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
+    const pass = document.getElementById("signupPass").value;
+
+    if (!name || !email || !pass) {
+        alert("Please fill out all fields.");
+        return;
+    }
+
+    if (localStorage.getItem(email)) {
+        alert("This email is already registered!");
+        return;
+    }
+
+    const userData = { name, email, pass };
+    localStorage.setItem(email, JSON.stringify(userData));
+
+    alert("You successfully created your account!");
+
+    showForm({ target: document.querySelectorAll(".tab-btn")[0] }, "login");
+}
+
+// LOGIN
+function login() {
+    const email = document.getElementById("loginEmail").value;
+    const pass = document.getElementById("loginPass").value;
+
+    if (!email || !pass) {
+        alert("Please fill out all fields.");
+        return;
+    }
+
+    const storedUser = localStorage.getItem(email);
+
+    if (!storedUser) {
+        alert("You have entered wrong password/email.");
+        return;
+    }
+
+    const userData = JSON.parse(storedUser);
+
+    if (userData.pass !== pass) {
+        alert("You have entered wrong password/email.");
+        return;
+    }
+
+    alert("You have successfully logged in!");
+    window.location.href = "#products";
+}
+</script>
+
+<!-- PRODUCTS -->
+<section id="products">
+    <h2>Featured Products</h2>
+
+    <div class="products-grid">
+
+        <div class="card">
+            <img src="e8325a92-743f-4f59-bece-da73a1e48354.jfif" alt="AE Jeans">
+            <h3>AE Skinny Jeans</h3>
+            <p>₱1,999</p>
+            <button onclick="addToCart('AE Skinny Jeans')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="806bfc79-2e55-4daa-8fb0-8c64fe41de3a.jfif" alt="AE Dress">
+            <h3>AE Dress</h3>
+            <p>₱999</p>
+            <button onclick="addToCart('AE Dress')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="966859d6-1df5-4c93-9ed0-611b168209c2.jfif" alt="AE Short">
+            <h3>AE Short</h3>
+            <p>₱599</p>
+            <button onclick="addToCart('AE Short')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="6c17bea7-b782-4d80-9851-d0a9b09346bc.jfif" alt="AE Jacket">
+            <h3>AE Jacket</h3>
+            <p>₱1,499</p>
+            <button onclick="addToCart('AE Jacket')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="779b7944-6433-4b06-9df4-dcfdcdf2fc4c.jfif" alt="AE Shirt">
+            <h3>AE Graphic Tee</h3>
+            <p>₱799</p>
+            <button onclick="addToCart('AE Graphic Tee')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="637053c9-b20d-44c6-9151-2356f6517f7b.jfif" alt="AE Jacket">
+            <h3>AE Denim Jacket</h3>
+            <p>₱2,499</p>
+            <button onclick="addToCart('AE Denim Jacket')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="982f7cbe-f52e-4c09-b502-50306fbb46e3.jfif" alt="AE Bagpack">
+            <h3>AE Bagpack</h3>
+            <p>₱2,999</p>
+            <button onclick="addToCart('AE Bagpack')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="5d550c34-1a7f-43aa-aecb-d170591c994e.jfif" alt="AE Slippers">
+            <h3>AE Slippers</h3>
+            <p>₱999</p>
+            <button onclick="addToCart('AE Slippers')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="c8b466f0-798d-4138-8137-889d12c09315.jfif" alt="AE Perfumes">
+            <h3>AE Perfumes</h3>
+            <p>₱799</p>
+            <button onclick="addToCart('AE Perfumes')">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function addToCart(productName) {
+    alert(productName + " added to cart!");
+    window.location.href = "#order";
+}
+</script>
+
+<!-- ORDER -->
+<section id="order">
+    <h2>Order Now</h2>
+
+    <form id="orderForm" onsubmit="placeOrder(event)">
+        <label>Name:</label>
+        <input type="text" id="customerName" placeholder="Your Name" required>
+
+        <label>Address:</label>
+        <input type="text" id="customerAddress" placeholder="Your Address" required>
+
+        <label>Product:</label>
+        <input type="text" id="productName" placeholder="Product Name" required>
+
+        <label>Price (₱):</label>
+        <input type="number" id="productPrice" placeholder="Enter Price" required>
+
+        <label>Size:</label>
+        <input type="text" id="productSize" placeholder="S / M / L / XL" required>
+
+        <label>Quantity:</label>
+        <input type="number" id="productQty" min="1" required>
+
+        <button type="submit">Submit Order</button>
+    </form>
+</section>
+
+<script>
+function placeOrder(event) {
+    event.preventDefault(); 
+
+    let price = parseFloat(document.getElementById("productPrice").value);
+    let qty = parseInt(document.getElementById("productQty").value);
+
+    let total = price * qty;
+
+    alert("Your order is placed!\nYour order total: ₱" + total);
+    window.location.href = "#contact"; 
+}
+</script>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm" onsubmit="sendMessage(event)">
+        <label>Email:</label>
+        <input type="email" id="contactEmail" placeholder="Your Email" required>
+
+        <label>Message:</label>
+        <textarea rows="4" id="contactMessage" placeholder="Write your message" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<script>
+function sendMessage(event) {
+    event.preventDefault(); 
+
+    alert("You have successfully sent the message!");
+
+    // Clear the form after sending
+    document.getElementById("contactForm").reset();
+}
+</script>
+
+<footer>
+    <h3>American Eagle Philippines</h3>
+    <p>© 2025 American Eagle Outfitters</p>
+</footer>
+
+</body>
+</html>
